@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: #F7F5F2;
+  color: #2B2B2B;
+  overflow-x: hidden;
+}
+
+/* OPENING */
+.opening {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.opening h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  line-height: 1.4;
+}
+
+.opening button {
+  margin-top: 40px;
+  padding: 14px 34px;
+  font-size: 1rem;
+  border: 1px solid #2B2B2B;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.opening button:hover {
+  background: #2B2B2B;
+  color: #fff;
+}
+
+/* LETTER */
+.hidden {
+  display: none;
+}
+
+.letter {
+  width: 100%;
+}
+
+/* TEXT SCENE */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene.inactive {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+.scene p {
+  max-width: 600px;
+  font-size: 1.8rem;
+  line-height: 1.8;
+  text-indent: 1.2em;
+
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+
+/* PHOTO SCENE */
+.photo-scene {
+  min-height: 100vh;
+  padding: 100px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.photo-scene.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-scene h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 40px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: 0.5s;
+}
+
+.gallery img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+/* SIGNATURE */
+.sign {
+  font-style: italic;
+  font-size: 1.4rem;
+}
+
+@media (max-width: 768px) {
+  .scene p {
+    font-size: 1.25rem;
+    max-width: 90%;
+
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+/* ========== MOBILE OPTIMIZATION ========== */
+@media (max-width: 768px) {
+
+  body {
+    line-height: 1.6;
+  }
+
+  /* Opening */
+  .opening h1 {
+    font-size: 1.7rem;
+  }
+
+  .opening button {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  /* Scene text */
+  .scene {
+    padding: 20px;
+  }
+
+  .scene p {
+    font-size: 1.25rem;
+    max-width: 90%;
+  }
+
+  /* Photo scene */
+  .photo-scene {
+    padding: 60px 20px;
+  }
+
+  .photo-scene h2 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: 240px;
+  }
+
+  /* Signature */
+  .sign {
+    font-size: 1.2rem;
+  }
+}
+/* ========== SWIPE GALLERY (MOBILE) ========== */
+@media (max-width: 768px) {
+
+  .swipe-gallery {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+
+  .swipe-gallery img {
+    flex: 0 0 85%;
+    height: 260px;
+    scroll-snap-align: center;
+    border-radius: 6px;
+  }
+
+  /* Hilangkan scrollbar */
+  .swipe-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-gallery {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+@media (max-width: 768px) {
+  .photo-scene::after {
+    content: "geser →";
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #7A7A7A;
+    letter-spacing: 1px;
+  }
+}
